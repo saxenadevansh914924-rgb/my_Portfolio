@@ -15,7 +15,29 @@ navLinks.querySelectorAll("a").forEach((link) => {
   });
 });
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
+
+// Show six projects first, with the rest available on demand.
+const projectCards = document.querySelectorAll(".project-grid .project-card");
+const projectsToggle = document.querySelector("#projects-toggle");
+const extraProjects = [...projectCards].slice(6);
+if (projectsToggle && extraProjects.length) {
+  extraProjects.forEach((card) => {
+    card.hidden = true;
+  });
+  projectsToggle.hidden = false;
+  projectsToggle.addEventListener("click", () => {
+    const expanded = projectsToggle.getAttribute("aria-expanded") === "true";
+    projectsToggle.setAttribute("aria-expanded", String(!expanded));
+    extraProjects.forEach((card) => {
+      card.hidden = expanded;
+    });
+    projectsToggle.innerHTML = expanded
+      ? 'Explore more <span aria-hidden="true">↓</span>'
+      : 'Show less <span aria-hidden="true">↑</span>';
+  });
+}
 
 // Keep the cube spinning and let pointer or touch dragging rotate it directly.
 const cube = document.querySelector(".glass-cube");
